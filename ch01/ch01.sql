@@ -1,0 +1,9 @@
+SELECT table_name
+FROM user_tables
+ORDER BY table_name;
+
+SELECT 'EMPLOYEES' AS tbl, COUNT(*) AS cnt FROM employees
+UNION ALL SELECT 'DEPARTMENTS', COUNT(*) FROM departments
+UNION ALL SELECT 'CUSTOMERS', COUNT(*) FROM customers
+UNION ALL SELECT 'SALES', COUNT(*) FROM sales
+UNION ALL SELECT 'KOR_LOAN_STATUS', COUNT(*) FROM kor_loan_status;
