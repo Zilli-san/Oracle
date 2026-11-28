@@ -1,0 +1,21 @@
+DECLARE
+v_dir VARCHAR2(500);
+BEGIN
+SELECT SUBSTR(file_name, 1, INSTR(file_name, '/', -1))
+INTO v_dir
+FROM dba_data_files
+WHERE ROWNUM = 1;
+
+EXECUTE IMMEDIATE 'CREATE TABLESPACE myts DATAFILE ''' || v_dir
+    || 'myts.dbf'' SIZE 100M AUTOEXTEND ON NEXT 5M';
+END;
+/
+
+CREATE USER ora_user IDENTIFIED BY hong
+DEFAULT TABLESPACE myts
+TEMPORARY TABLESPACE temp
+QUOTA UNLIMITED ON myts;
+
+GRANT DBA TO ora_user;
+
+EXIT;
