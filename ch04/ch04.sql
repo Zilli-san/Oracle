@@ -41,8 +41,27 @@ SELECT cust_name,
               '기타') AS generation
 FROM customers;
 
-
-
+--- 4.6 =====================================================
+SELECT cust_name,
+       cust_year_of_birth,
+       CASE
+           WHEN age BETWEEN 10 AND 19 THEN '10대'
+           WHEN age BETWEEN 20 AND 29 THEN '20대'
+           WHEN age BETWEEN 30 AND 39 THEN '30대'
+           WHEN age BETWEEN 40 AND 49 THEN '40대'
+           WHEN age BETWEEN 50 AND 59 THEN '50대'
+           WHEN age BETWEEN 60 AND 69 THEN '60대'
+           WHEN age BETWEEN 70 AND 79 THEN '70대'
+           WHEN age BETWEEN 80 AND 89 THEN '80대'
+           WHEN age BETWEEN 90 AND 99 THEN '90대'
+           ELSE '기타'
+           END AS generation
+FROM (
+         SELECT cust_name,
+                cust_year_of_birth,
+                TO_NUMBER(TO_CHAR(SYSDATE, 'YYYY')) - cust_year_of_birth AS age
+         FROM customers
+     );
 
 
 
