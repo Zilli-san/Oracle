@@ -53,10 +53,22 @@ FROM departments a
 WHERE b.salary > 3000
 ORDER BY a.department_name;
 
+--- Q6.5 =====================================================================
+SELECT a.department_id, a.department_name
+FROM departments a
+WHERE EXISTS (
+    SELECT 1
+    FROM job_history b
+    WHERE a.department_id = b.department_id
+);
 
-
-
-
+--- ================================================================
+SELECT a.department_id, a.department_name
+FROM departments a
+WHERE a.department_id IN (
+    SELECT department_id
+    FROM job_history
+);
 
 
 
