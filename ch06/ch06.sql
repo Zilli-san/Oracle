@@ -28,7 +28,16 @@ FROM employees a,
 WHERE a.employee_id = b.employee_id(+)
   AND a.department_id = b.department_id(+);
 
+---Q6.3 ====================================================================
+SELECT d.department_id, d.department_name, h.employee_id
+FROM departments d, job_history h
+WHERE d.department_id = h.department_id(+)
+  AND h.department_id(+) IN (110);
 
+SELECT d.department_id, d.department_name, h.employee_id
+FROM departments d, job_history h
+WHERE d.department_id = h.department_id(+)
+  AND h.department_id(+) IN (110, 20);
 
 
 
