@@ -47,7 +47,29 @@ GROUP BY age_bucket
 ORDER BY age_bucket;
 
 
-
+--- Q7.4 ======================================================
+WITH monthly AS (
+    SELECT n.country_region,
+           s.sales_month,
+           SUM(s.amount_sold) AS amt
+    FROM sales s, customers c, countries n
+    WHERE s.cust_id = c.cust_id
+      AND c.country_id = n.country_id
+    GROUP BY n.country_region, s.sales_month
+),
+     ranked AS (
+         SELECT sales_month,
+                country_region,
+                amt,
+                RANK() OVER (PARTITION BY sales_month ORDER BY amt) AS rnk
+         FROM monthly
+     )
+SELECT sales_month AS 매출월,
+       country_region AS 지역,
+       amt AS 매출금액
+FROM ranked
+WHERE rnk = 1
+ORDER BY sales_month;
 
 
 
