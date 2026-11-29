@@ -50,3 +50,28 @@ ORDER BY column_id;
 SELECT constraint_name, column_name, position
 FROM user_cons_columns
 WHERE table_name = 'ORDER_ITEMS';
+
+-- Q3 =================================================================
+
+CREATE TABLE promotions (
+                            promo_id    NUMBER(6, 0),
+                            promo_name  VARCHAR2(20),
+                            CONSTRAINT pk_promotions PRIMARY KEY (promo_id)
+);
+
+SELECT column_name, data_type, data_length, data_precision, data_scale
+FROM user_tab_columns
+WHERE table_name = 'PROMOTIONS'
+ORDER BY column_id;
+
+
+
+
+
+
+
+
+
+
+
+
