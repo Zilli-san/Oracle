@@ -13,3 +13,39 @@ WHERE e.employee_id = h.employee_id
   AND h.department_id = d.department_id
   AND e.employee_id = 101
 ORDER BY h.start_date;
+
+--- Q6.2 ============================================================
+SELECT a.employee_id, a.emp_name, b.job_id, b.department_id
+FROM employees a,
+     job_history b
+WHERE a.employee_id = b.employee_id(+)
+  AND a.department_id(+) = b.department_id;
+
+--- FIXED VERSION======================================================
+SELECT a.employee_id, a.emp_name, b.job_id, b.department_id
+FROM employees a,
+     job_history b
+WHERE a.employee_id = b.employee_id(+)
+  AND a.department_id = b.department_id(+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
