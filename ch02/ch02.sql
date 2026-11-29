@@ -64,7 +64,11 @@ FROM user_tab_columns
 WHERE table_name = 'PROMOTIONS'
 ORDER BY column_id;
 
+--- Q2.4 =========================================
 
+SELECT LOG(10, 2) AS log10_of_2,
+       126 * LOG(10, 2) AS decimal_digits
+FROM dual;
 
 
 
