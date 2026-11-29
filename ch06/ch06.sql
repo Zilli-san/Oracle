@@ -39,8 +39,19 @@ FROM departments d, job_history h
 WHERE d.department_id = h.department_id(+)
   AND h.department_id(+) IN (110, 20);
 
-
-
+--- Q6.4 =====================================================================
+SELECT a.department_id, a.department_name
+FROM departments a, employees b
+WHERE a.department_id = b.department_id
+  AND b.salary > 3000
+ORDER BY a.department_name;
+--- ===============================================================
+SELECT a.department_id, a.department_name
+FROM departments a
+         INNER JOIN employees b
+                    ON a.department_id = b.department_id
+WHERE b.salary > 3000
+ORDER BY a.department_name;
 
 
 
