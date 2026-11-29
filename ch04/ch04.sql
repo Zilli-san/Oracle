@@ -16,16 +16,19 @@ FROM employees
 WHERE MONTHS_BETWEEN(SYSDATE, hire_date) / 12 >= 10
 ORDER BY 근속년수 DESC, hire_date;
 
---- 4.2 =====================================================
+--- 4.3 =====================================================
 
 SELECT cust_name,
        cust_main_phone_number,
        REPLACE(cust_main_phone_number, '-', '/') AS new_phone_number
 FROM customers;
 
+--- 4.4 =====================================================
 
-
-
+SELECT cust_name,
+       cust_main_phone_number,
+       TRANSLATE(cust_main_phone_number, '0123456789', 'acielsifke') AS new_phone_number
+FROM customers;
 
 
 
