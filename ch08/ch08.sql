@@ -28,9 +28,27 @@ BEGIN
 END;
 /
 
+--- Q8.3 ===========INSERT A NEW EMPLOYEE
+DECLARE
+    v_new_id  employees.employee_id%TYPE;
+BEGIN
+    SELECT MAX(employee_id) + 1
+    INTO v_new_id
+    FROM employees;
 
+    INSERT INTO employees (employee_id, emp_name, email, hire_date, department_id)
+    VALUES (v_new_id, 'Harrison Ford', 'HARRIS', SYSDATE, 50);
 
+    COMMIT;
 
+    DBMS_OUTPUT.PUT_LINE('New employee_id: ' || v_new_id);
+END;
+/
+
+--- =========================================
+SELECT employee_id, emp_name, email, hire_date, department_id
+FROM employees
+WHERE emp_name = 'Harrison Ford';
 
 
 
