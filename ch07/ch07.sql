@@ -71,8 +71,31 @@ FROM ranked
 WHERE rnk = 1
 ORDER BY sales_month;
 
-
-
+--- Q7.5 ======================================================
+WITH basis AS (
+    SELECT region,
+           gubun,
+           SUM(CASE WHEN period = '201111' THEN loan_jan_amt ELSE 0 END) AS m1,
+           SUM(CASE WHEN period = '201112' THEN loan_jan_amt ELSE 0 END) AS m2,
+           SUM(CASE WHEN period = '201210' THEN loan_jan_amt ELSE 0 END) AS m3,
+           SUM(CASE WHEN period = '201211' THEN loan_jan_amt ELSE 0 END) AS m4,
+           SUM(CASE WHEN period = '201212' THEN loan_jan_amt ELSE 0 END) AS m5,
+           SUM(CASE WHEN period = '201310' THEN loan_jan_amt ELSE 0 END) AS m6,
+           SUM(CASE WHEN period = '201311' THEN loan_jan_amt ELSE 0 END) AS m7
+    FROM kor_loan_status
+    GROUP BY region, gubun
+)
+SELECT region AS 지역,
+       gubun AS 대출종류,
+       m1 || '( ' || ROUND(RATIO_TO_REPORT(m1) OVER (PARTITION BY region) * 100) || '% )' AS "201111",
+       m2 || '( ' || ROUND(RATIO_TO_REPORT(m2) OVER (PARTITION BY region) * 100) || '% )' AS "201112",
+       m3 || '( ' || ROUND(RATIO_TO_REPORT(m3) OVER (PARTITION BY region) * 100) || '% )' AS "201210",
+       m4 || '( ' || ROUND(RATIO_TO_REPORT(m4) OVER (PARTITION BY region) * 100) || '% )' AS "201211",
+       m5 || '( ' || ROUND(RATIO_TO_REPORT(m5) OVER (PARTITION BY region) * 100) || '% )' AS "201212",
+       m6 || '( ' || ROUND(RATIO_TO_REPORT(m6) OVER (PARTITION BY region) * 100) || '% )' AS "201310",
+       m7 || '( ' || ROUND(RATIO_TO_REPORT(m7) OVER (PARTITION BY region) * 100) || '% )' AS "201311"
+FROM basis
+ORDER BY region, gubun;
 
 
 
