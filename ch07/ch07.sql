@@ -29,7 +29,22 @@ FROM employees
 WHERE job_id = 'SH_CLERK'
 ORDER BY hire_date;
 
-
+--- Q7.3 ======================================================
+WITH basis AS (
+    SELECT WIDTH_BUCKET(TO_NUMBER(TO_CHAR(SYSDATE, 'YYYY')) - c.cust_year_of_birth, 10, 90, 8) AS age_bucket,
+           s.amount_sold
+    FROM sales s, customers c
+    WHERE s.cust_id = c.cust_id
+      AND s.sales_month = '200112'
+)
+SELECT CASE
+           WHEN age_bucket = 9 THEN '90대 이상'
+           ELSE age_bucket * 10 || '대'
+           END AS 연령대,
+       SUM(amount_sold) AS 매출금액
+FROM basis
+GROUP BY age_bucket
+ORDER BY age_bucket;
 
 
 
