@@ -65,6 +65,14 @@ FROM ex3_3
 ORDER BY employee_id;
 
 
+--- Q3.3 ===============================
+
+SELECT employee_id, emp_name
+FROM employees
+WHERE commission_pct IS NULL
+ORDER BY employee_id;
+
+
 
 
 
