@@ -30,3 +30,23 @@ SELECT order_id, order_mode, order_total FROM orders;
 
 INSERT INTO orders (order_id, order_mode) VALUES (2, 'phone');
 ROLLBACK;
+
+-- Q2 ===========================================================================
+
+CREATE TABLE order_items (
+                             order_id      NUMBER(12, 0),
+                             line_item_id  NUMBER(3, 0),
+                             product_id    NUMBER(3, 0),
+                             unit_price    NUMBER(8, 2) DEFAULT 0,
+                             quantity      NUMBER(8, 0) DEFAULT 0,
+                             CONSTRAINT pk_order_items PRIMARY KEY (order_id, line_item_id)
+);
+
+SELECT column_name, data_type, data_precision, data_scale, data_default
+FROM user_tab_columns
+WHERE table_name = 'ORDER_ITEMS'
+ORDER BY column_id;
+
+SELECT constraint_name, column_name, position
+FROM user_cons_columns
+WHERE table_name = 'ORDER_ITEMS';
