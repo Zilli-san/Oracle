@@ -51,3 +51,65 @@ END;
 /
 
 SELECT COUNT(*) AS dept_300_left FROM ch10_departments WHERE department_id = 300;
+
+--- Q10.2_ =============================================
+-- Q2. 책/템플릿에서는 SQL*Plus 또는 SQL Developer에서 아래와 같이 실행한다.
+--       EXEC ch10_iud_dep_proc(10, '총무기획부', 'I');
+--     EXEC는 SQL문이 아니라 SQL*Plus 클라이언트 전용 명령이다. IntelliJ는 이 명령을
+--     그대로 데이터베이스로 보내기 때문에 ORA-00900(invalid SQL statement) 오류가 발생한다.
+--     그래서 IntelliJ에서는 같은 프로시저 호출을 아래의 익명 PL/SQL 블록으로 실행했다.
+--     (CALL ch10_iud_dep_proc(...); 로 실행해도 된다.)
+--
+--     Docker 컨테이너 안의 SQL*Plus에서 실제 EXEC로도 확인했다.
+--       docker exec -it -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 oracle-book sqlplus ora_user/hong@localhost/FREEPDB1
+--       SQL> SET SERVEROUTPUT ON
+--       SQL> EXEC ch10_iud_dep_proc(10, '총무기획부', 'I');
+--     두 방법 모두 같은 결과가 나온다.
+--       ORA-00001: unique constraint (ORA_USER.PK_CH10_DEPARTMENTS) violated
+--     (IntelliJ: q2.png, SQL*Plus: q2_sqlplus.png)
+BEGIN
+    ch10_iud_dep_proc(10, '총무기획부', 'I');
+END;
+/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
