@@ -265,7 +265,7 @@ BEGIN
     my_dept_manage_proc(300, NULL, NULL, 'delete');
 END;
 /
-
+--- CH9 Q6.3
 SELECT COUNT(*) AS dept_300_left
 FROM ch09_departments
 WHERE department_id = 300;
