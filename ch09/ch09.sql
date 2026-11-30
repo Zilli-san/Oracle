@@ -173,7 +173,102 @@ FROM jobs
 WHERE job_id = 'SM_JOB2';
 
 
+--- Q9.6 ===================================
+DROP TABLE IF EXISTS ch09_departments PURGE;
 
+CREATE TABLE ch09_departments AS
+SELECT department_id, department_name, parent_id
+FROM departments;
+
+CREATE OR REPLACE PROCEDURE my_dept_manage_proc (
+    p_dept_id    IN ch09_departments.department_id%TYPE,
+    p_dept_name  IN ch09_departments.department_name%TYPE,
+    p_parent_id  IN ch09_departments.parent_id%TYPE,
+    p_flag       IN VARCHAR2
+)
+    IS
+    v_dept_cnt  NUMBER;
+    v_emp_cnt   NUMBER;
+BEGIN
+    IF LOWER(p_flag) = 'upsert' THEN
+        MERGE INTO ch09_departments d
+        USING (SELECT p_dept_id AS department_id FROM dual) src
+        ON (d.department_id = src.department_id)
+        WHEN MATCHED THEN
+            UPDATE SET d.department_name = p_dept_name,
+                       d.parent_id       = p_parent_id
+        WHEN NOT MATCHED THEN
+            INSERT (d.department_id, d.department_name, d.parent_id)
+            VALUES (p_dept_id, p_dept_name, p_parent_id);
+
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('부서 ' || p_dept_id || ' 저장 완료');
+
+    ELSIF LOWER(p_flag) = 'delete' THEN
+        SELECT COUNT(*)
+        INTO v_dept_cnt
+        FROM ch09_departments
+        WHERE department_id = p_dept_id;
+
+        IF v_dept_cnt = 0 THEN
+            DBMS_OUTPUT.PUT_LINE('부서 ' || p_dept_id || '이(가) 없어 삭제할 수 없습니다');
+            RETURN;
+        END IF;
+
+        SELECT COUNT(*)
+        INTO v_emp_cnt
+        FROM employees
+        WHERE department_id = p_dept_id;
+
+        IF v_emp_cnt > 0 THEN
+            DBMS_OUTPUT.PUT_LINE('부서 ' || p_dept_id || '에 사원이 ' || v_emp_cnt || '명 있어 삭제할 수 없습니다');
+            RETURN;
+        END IF;
+
+        DELETE FROM ch09_departments
+        WHERE department_id = p_dept_id;
+
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('부서 ' || p_dept_id || ' 삭제 완료');
+
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('flag는 upsert 또는 delete만 가능합니다');
+    END IF;
+END;
+/
+
+---
+BEGIN
+    my_dept_manage_proc(300, '신규부서', 10, 'upsert');
+END;
+/
+
+SELECT *
+FROM ch09_departments
+WHERE department_id = 300;
+
+BEGIN
+    my_dept_manage_proc(300, '신규부서(수정)', 10, 'upsert');
+END;
+/
+
+SELECT *
+FROM ch09_departments
+WHERE department_id = 300;
+
+BEGIN
+    my_dept_manage_proc(50, NULL, NULL, 'delete');
+END;
+/
+
+BEGIN
+    my_dept_manage_proc(300, NULL, NULL, 'delete');
+END;
+/
+
+SELECT COUNT(*) AS dept_300_left
+FROM ch09_departments
+WHERE department_id = 300;
 
 
 
