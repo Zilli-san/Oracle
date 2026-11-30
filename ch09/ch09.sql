@@ -93,8 +93,39 @@ SELECT my_last_day('2026-02-15') AS feb_2026,
        my_last_day('2026-2-1') AS bad_input
 FROM dual;
 
----
+---Q9.4 dept table + my_hier_dept_proc==========================================
+DROP TABLE IF EXISTS ch09_dept PURGE;
 
+CREATE TABLE ch09_dept (
+                           department_id    NUMBER,
+                           department_name  VARCHAR2(100),
+                           levels           NUMBER
+);
+
+CREATE OR REPLACE PROCEDURE my_hier_dept_proc
+    IS
+BEGIN
+    DELETE FROM ch09_dept;
+
+    INSERT INTO ch09_dept (department_id, department_name, levels)
+    SELECT department_id,
+           LPAD(' ', 3 * (LEVEL - 1)) || department_name,
+           LEVEL
+    FROM departments
+    START WITH parent_id IS NULL
+    CONNECT BY PRIOR department_id = parent_id;
+
+    COMMIT;
+END;
+/
+---
+BEGIN
+    my_hier_dept_proc;
+END;
+/
+
+SELECT *
+FROM ch09_dept;
 
 
 
