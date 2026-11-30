@@ -127,8 +127,50 @@ END;
 SELECT *
 FROM ch09_dept;
 
+--- Q9.5 my_new_job_proc2==========================================
+CREATE OR REPLACE PROCEDURE my_new_job_proc2 (
+    p_job_id     IN jobs.job_id%TYPE,
+    p_job_title  IN jobs.job_title%TYPE,
+    p_min_sal    IN jobs.min_salary%TYPE,
+    p_max_sal    IN jobs.max_salary%TYPE
+)
+    IS
+BEGIN
+    MERGE INTO jobs j
+    USING (SELECT p_job_id AS job_id FROM dual) src
+    ON (j.job_id = src.job_id)
+    WHEN MATCHED THEN
+        UPDATE SET j.job_title   = p_job_title,
+                   j.min_salary  = p_min_sal,
+                   j.max_salary  = p_max_sal,
+                   j.update_date = SYSDATE
+    WHEN NOT MATCHED THEN
+        INSERT (j.job_id, j.job_title, j.min_salary, j.max_salary, j.create_date, j.update_date)
+        VALUES (p_job_id, p_job_title, p_min_sal, p_max_sal, SYSDATE, SYSDATE);
 
+    COMMIT;
+END;
+/
 
+--- TEST1-A NEW JOB
+BEGIN
+    my_new_job_proc2('SM_JOB2', 'Sample JOB2', 1000, 5000);
+END;
+/
+
+SELECT *
+FROM jobs
+WHERE job_id = 'SM_JOB2';
+
+--- TEST2
+BEGIN
+    my_new_job_proc2('SM_JOB2', 'Sample JOB2 Updated', 2000, 6000);
+END;
+/
+
+SELECT *
+FROM jobs
+WHERE job_id = 'SM_JOB2';
 
 
 
