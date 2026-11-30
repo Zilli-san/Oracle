@@ -106,7 +106,55 @@ BEGIN
 END;
 /
 
+--- Q10.4 =============================================
+CREATE OR REPLACE PROCEDURE ch10_iud_dep_proc (
+    p_dept_id    IN ch10_departments.department_id%TYPE,
+    p_dept_name  IN ch10_departments.department_name%TYPE,
+    p_flag       IN VARCHAR2
+)
+    IS
+    v_emp_cnt     NUMBER;
+    e_has_emps    EXCEPTION;
+BEGIN
+    IF p_flag = 'I' THEN
+        INSERT INTO ch10_departments (department_id, department_name)
+        VALUES (p_dept_id, p_dept_name);
+    ELSIF p_flag = 'U' THEN
+        UPDATE ch10_departments
+        SET department_name = p_dept_name
+        WHERE department_id = p_dept_id;
+    ELSIF p_flag = 'D' THEN
+        SELECT COUNT(*)
+        INTO v_emp_cnt
+        FROM employees
+        WHERE department_id = p_dept_id;
 
+        IF v_emp_cnt > 0 THEN
+            RAISE e_has_emps;
+        END IF;
+
+        DELETE FROM ch10_departments
+        WHERE department_id = p_dept_id;
+    END IF;
+
+    COMMIT;
+EXCEPTION
+    WHEN e_has_emps THEN
+        DBMS_OUTPUT.PUT_LINE('해당 부서에 사원이 있어 삭제할 수 없습니다');
+        ROLLBACK;
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error code: ' || SQLCODE);
+        DBMS_OUTPUT.PUT_LINE('Message  : ' || SQLERRM);
+        ROLLBACK;
+END;
+/
+
+BEGIN
+    ch10_iud_dep_proc(50, NULL, 'D');
+END;
+/
+
+SELECT * FROM ch10_departments WHERE department_id = 50;
 
 
 
