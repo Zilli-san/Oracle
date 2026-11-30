@@ -54,8 +54,46 @@ SELECT my_initcap('hello oracle world') AS my_func,
        my_initcap('sQL') AS one_word
 FROM dual;
 
+--- Q9.3 my_last_day======================================
+CREATE OR REPLACE FUNCTION my_last_day (p_date VARCHAR2)
+    RETURN VARCHAR2
+    IS
+    v_date   VARCHAR2(20);
+    v_year   NUMBER;
+    v_month  NUMBER;
+BEGIN
+    v_date := REPLACE(p_date, '-', '');
 
+    IF NVL(LENGTH(v_date), 0) <> 8 THEN
+        RETURN '입력일자 오류';
+    END IF;
 
+    v_year  := TO_NUMBER(SUBSTR(v_date, 1, 4));
+    v_month := TO_NUMBER(SUBSTR(v_date, 5, 2));
+
+    IF v_month = 12 THEN
+        v_year  := v_year + 1;
+        v_month := 1;
+    ELSE
+        v_month := v_month + 1;
+    END IF;
+
+    RETURN TO_CHAR(
+            TO_DATE(v_year || LPAD(v_month, 2, '0') || '01', 'YYYYMMDD') - 1,
+            'YYYYMMDD'
+           );
+END;
+/
+
+-- TEST ===============
+SELECT my_last_day('2026-02-15') AS feb_2026,
+       my_last_day('20241210') AS dec_2024,
+       my_last_day('2024-02-01') AS leap_year,
+       TO_CHAR(LAST_DAY(DATE '2026-02-15'), 'YYYYMMDD') AS oracle_last_day,
+       my_last_day('2026-2-1') AS bad_input
+FROM dual;
+
+---
 
 
 
